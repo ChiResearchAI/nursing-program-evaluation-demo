@@ -119,7 +119,12 @@ def rcqi_brief(ret: pd.DataFrame, dis: pd.DataFrame, adj: str) -> str:
         f"| Gap in one-year retention, participants vs. non-participants | Report | "
         f"{100*(latest.loc['Participant','one_year']-latest.loc['Non-participant','one_year']):+.0f} points | Monitor |",
         "",
-        "**What changed since last quarter:** (in a live engagement: status of each prior action, owner, date).",
+        "**Last quarter's actions (sample):**",
+        "",
+        "| Action agreed | Owner | Due | Status |",
+        "|---|---|---|---|",
+        "| Move Bootcamp registration before the add/drop deadline | Program coordinator | Week 1 | Done |",
+        "| Add a week-6 Retention Specialist check-in for Pell-eligible participants | Retention Specialist lead | Week 6 | In progress |",
         "",
         "**Recommended corrective strategies (for leadership to decide):**",
         "1. Early-alert outreach in week 3 for students with a missed clinical or gateway-course assessment.",

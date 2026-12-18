@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nursing Program Evaluation: an interactive sample | ChiResearch</title>
+<style>
+:root{--ink:#191919;--muted:#5f6368;--line:#e3e3e3;--grid:#eeeeee;--bg:#ffffff;--panel:#f7f8fa;--blue:#257de0;--orange:#f47230;--grey:#b9b9b9}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:#0f2747;color:#fff;padding:40px 20px 32px}
+header .wrap,main .wrap{max-width:980px;margin:0 auto}
+header .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+header h1{font-size:30px;line-height:1.2;margin:8px 0 10px}
+header p{max-width:760px;margin:0;opacity:.92;font-size:17px}
+main{padding:8px 20px 60px}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+h2{font-size:22px;margin:0 0 6px}
+h3{font-size:16px;margin:18px 0 6px}
+.lede{color:var(--muted);margin:0 0 16px;max-width:780px}
+.note{background:var(--panel);border-left:4px solid var(--blue);padding:12px 16px;border-radius:4px;font-size:15px}
+.note.warn{border-left-color:var(--orange)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--panel);border-radius:8px;padding:14px 16px}
+.tile .v{font-size:28px;font-weight:650}
+.tile .l{font-size:13px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:10px 0 6px;font-size:14px}
+.controls label{color:var(--muted)}
+select,button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid #c9c9c9;border-radius:6px;background:#fff;color:var(--ink)}
+button.link{border:none;background:none;color:var(--blue);padding:0;cursor:pointer;text-decoration:underline}
+.chart{position:relative;width:100%}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #d5d5d5;border-radius:6px;padding:8px 10px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;transition:opacity .1s;white-space:nowrap;z-index:2}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--ink);margin:4px 0 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.hidden{display:none}
+.brief{border:1px solid var(--line);border-radius:8px;padding:16px 20px;background:#fff}
+.status{font-weight:600}
+.ok{color:#1a7f37}.watch{color:#9a6700}.below{color:#b42318}
+footer{color:var(--muted);font-size:13px;padding:24px 20px;max-width:980px;margin:0 auto}
+a{color:var(--blue)}
+@media (max-width:600px){header h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">ChiResearch Technologies, LLC · Interactive sample</div>
+  <h1>How we would evaluate a nursing workforce program</h1>
+  <p>We didn't just describe our evaluation work: we did a small piece of it in the open. This page uses public licensing-exam results for every Maryland two-year nursing program, then shows the quarterly reporting a college would receive, built on made-up student records.</p>
+</div></header>
+<main><div class="wrap">
+
+<section>
+  <h2>1. The question</h2>
+  <p class="lede">Each year the Maryland Board of Nursing publishes how many graduates of each program took the national licensing exam (NCLEX-RN) for the first time, and how many passed. An evaluator's first question:</p>
+  <div class="note"><strong>Is a program's first-time pass rate really higher than other Maryland programs, or could the difference be luck?</strong></div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section>
+  <h2>2. One program against all the others</h2>
+  <p class="lede">Pick a program. We compare it with <em>all other</em> Maryland associate-degree programs combined, never with a total that includes itself. The vertical bars are the margin of error (95% confidence interval).</p>
+  <div class="controls">
+    <label for="focus">Program</label><select id="focus"></select>
+    <button class="link" data-table="trendTable">Show as table</button>
+  </div>
+  <div class="chart" id="trend"></div>
+  <div class="legend"><span style="--c:var(--blue)" id="legFocus">Selected program</span><span style="--c:var(--orange)">All other Maryland ADN programs</span></div>
+  <p id="trendText"></p>
+  <table id="trendTable" class="hidden"></table>
+</section>
+
+<section>
+  <h2>3. Every program in one year, with its margin of error</h2>
+  <p class="lede">Rankings can mislead. Small programs test few graduates, so their margins of error are wide. Hover over a line for exact figures.</p>
+  <div class="controls">
+    <label for="year">Year</label><select id="year"></select>
+    <label for="sort">Sort</label><select id="sort"><option value="rate">By pass rate</option><option value="name">By name</option><option value="n">By number tested</option></select>
+    <button class="link" data-table="progTable">Show as table</button>
+  </div>
+  <div class="chart" id="progs"></div>
+  <p id="progText"></p>
+  <table id="progTable" class="hidden"></table>
+  <div class="note warn"><strong>What public data cannot tell you:</strong> <em>which</em> students pass. Whether students from low-income or first-generation backgrounds pass at their classmates' rate can only be answered with a college's own student records. That is where the real evaluation starts, and it is what the next section shows.</div>
+</section>
+
+<section>
+  <h2>4. What a college receives each quarter</h2>
+  <div class="note warn"><strong>Made-up data.</strong> Everything in this section is built from 800 invented students generated by a computer. Real student records are protected by federal privacy law (FERPA) and never leave the college. These numbers describe no real person, program or college.</div>
+  <h3>Who is still enrolled, term by term</h3>
+  <p class="lede">Students in the support program compared with eligible students who were not. Use the filter to look at one group of students. Any group of fewer than 10 students is hidden, so no individual can be identified.</p>
+  <div class="controls">
+    <label for="grp">Students</label>
+    <select id="grp">
+      <option value="all">All eligible students</option>
+      <option value="pell1">Pell-eligible</option>
+      <option value="pell0">Not Pell-eligible</option>
+      <option value="fg1">First-generation</option>
+      <option value="fg0">Not first-generation</option>
+      <option value="ageUnder 25">Age under 25</option>
+      <option value="age25-34">Age 25–34</option>
+      <option value="age35+">Age 35 and over</option>
+    </select>
+    <button class="link" data-table="persTable">Show as table</button>
+  </div>
+  <div class="chart" id="pers"></div>
+  <div class="legend"><span style="--c:var(--blue)">In the support program</span><span style="--c:var(--orange)">Not in the program</span></div>
+  <div class="tiles" id="synTiles"></div>
+  <table id="persTable" class="hidden"></table>
+
+  <h3>The one-page quarterly brief (sample)</h3>
+  <div class="brief" id="brief"></div>
+</section>
+
+<section>
+  <h2>5. Why we work this way</h2>
+  <ul>
+    <li><strong>Every number can be checked.</strong> The data and code are in this repository. Before anything runs, our copy of the Board's figures is checked against the Board's own published totals, and the analysis stops if they don't match.</li>
+    <li><strong>We show uncertainty, not just averages.</strong> A difference is reported as real only when the margin of error supports it.</li>
+    <li><strong>Privacy is built in.</strong> No real student data, and small groups are always hidden, the same rule we apply to a college's own records.</li>
+  </ul>
+  <p class="lede">Technical reviewers: the Python code that reproduces this page's figures, with methods notes, is in the <a href="https://github.com/wilfred-stack/nursing-program-evaluation-demo">repository</a>.</p>
+</section>
+
+</div></main>
+<footer>
+  <p><strong>Sources.</strong> Maryland Board of Nursing, NCLEX-RN pass rates by program, FY2022, FY2023, FY2025, FY2026 (<a href="https://health.maryland.gov/mbon/pages/education-nclex-stats.aspx">health.maryland.gov/mbon</a>). First-time takers, associate-degree programs. FY2024 is omitted because the Board's FY2024 report has no machine-readable text. Margins of error are 95% Wilson intervals.</p>
+  <p><strong>Independence.</strong> Independent work using public data. Not commissioned, reviewed or endorsed by the Community College of Baltimore County, the Maryland Board of Nursing, HRSA or any institution named in the data.</p>
+  <p>ChiResearch Technologies, LLC (d/b/a ChiResearchAI) · Hyattsville, Maryland · <a href="mailto:wilfred@chiresearchai.com">wilfred@chiresearchai.com</a> · Code MIT License; synthetic data CC0.</p>
+</footer>
+
+<script>
+/*__DATA__*/
+const FOCUS_DEFAULT = "Community College of Baltimore County";
+const Z = 1.959963984540054;
+const NS = "http://www.w3.org/2000/svg";
+const pct = v => (100*v).toFixed(1) + "%";
+const fmt = n => n.toLocaleString("en-US");
+
+function wilson(x, n){ if(!n) return [NaN,NaN]; const p=x/n, d=1+Z*Z/n, c=(p+Z*Z/(2*n))/d, h=Z*Math.sqrt(p*(1-p)/n+Z*Z/(4*n*n))/d; return [c-h,c+h]; }
+function diffCI(x1,n1,x2,n2){ const p1=x1/n1,p2=x2/n2,se=Math.sqrt(p1*(1-p1)/n1+p2*(1-p2)/n2); return [p1-p2,p1-p2-Z*se,p1-p2+Z*se]; }
+
+// ---- public data
+const P = DATA.pub; const rows = P.fiscal_year.map((fy,i)=>({fy, program:P.program[i], n:P.tested[i], x:P.passed[i]}));
+const YEARS = [...new Set(rows.map(r=>r.fy))];
+const PROGRAMS = [...new Set(rows.map(r=>r.program))].sort();
+
+function el(tag, attrs={}, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function svgBox(container, w, h){ container.querySelectorAll("svg").forEach(s=>s.remove()); const s=el("svg",{viewBox:`0 0 ${w} ${h}`,role:"img"}); container.appendChild(s); return s; }
+function tipFor(container){ let t=container.querySelector(".tip"); if(!t){ t=document.createElement("div"); t.className="tip"; container.appendChild(t);} return t; }
+function showTip(container, html, evt){ const t=tipFor(container); t.innerHTML=html; const b=container.getBoundingClientRect(); let x=evt.clientX-b.left+14, y=evt.clientY-b.top+14; t.style.opacity=1; const tw=t.offsetWidth; if(x+tw>b.width) x=evt.clientX-b.left-tw-14; t.style.left=x+"px"; t.style.top=y+"px"; }
+function hideTip(container){ const t=container.querySelector(".tip"); if(t) t.style.opacity=0; }
+function text(parent, x, y, s, a={}){ const t=el("text",Object.assign({x,y,"font-size":12,fill:"#5f6368"},a),parent); t.textContent=s; return t; }
+
+function focusSeries(prog){
+  return YEARS.map(fy=>{ const g=rows.filter(r=>r.fy===fy); const f=g.find(r=>r.program===prog); const o=g.filter(r=>r.program!==prog);
+    const on=o.reduce((a,r)=>a+r.n,0), ox=o.reduce((a,r)=>a+r.x,0); const rank=g.filter(r=>r.x/r.n > f.x/f.n).length+1;
+    return {fy, f, on, ox, rank, count:g.length}; });
+}
+
+// ---- tiles (focus default, pooled)
+function renderTiles(){
+  const s=focusSeries(FOCUS_DEFAULT); const x1=s.reduce((a,r)=>a+r.f.x,0), n1=s.reduce((a,r)=>a+r.f.n,0), x2=s.reduce((a,r)=>a+r.ox,0), n2=s.reduce((a,r)=>a+r.on,0);
+  const [d,lo,hi]=diffCI(x1,n1,x2,n2);
+  document.getElementById("tiles").innerHTML =
+   `<div class="tile"><div class="v">${pct(x1/n1)}</div><div class="l">CCBC first-time pass rate, four years combined (${fmt(x1)} of ${fmt(n1)})</div></div>
+    <div class="tile"><div class="v">${pct(x2/n2)}</div><div class="l">All other Maryland two-year programs (${fmt(x2)} of ${fmt(n2)})</div></div>
+    <div class="tile"><div class="v">+${(100*d).toFixed(1)} pts</div><div class="l">Difference; margin of error ${(100*lo).toFixed(1)} to ${(100*hi).toFixed(1)} points, so very unlikely to be luck</div></div>`;
+}
+
+// ---- trend chart
+function renderTrend(){
+  const prog=document.getElementById("focus").value; const s=focusSeries(prog);
+  document.getElementById("legFocus").textContent = prog;
+  const c=document.getElementById("trend"); const W=900,H=330,m={l:56,r:20,t:16,b:36}; const svg=svgBox(c,W,H);
+  const all=s.flatMap(r=>[...wilson(r.f.x,r.f.n),...wilson(r.ox,r.on)]); let ymin=Math.floor(Math.min(...all)*20)/20, ymax=Math.min(1,Math.ceil(Math.max(...all)*20)/20);
+  const X=i=>m.l+(i+0.5)*(W-m.l-m.r)/s.length, Y=v=>m.t+(ymax-v)/(ymax-ymin)*(H-m.t-m.b);
+  for(let v=ymin; v<=ymax+1e-9; v+=0.05){ el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:"#eeeeee"},svg); text(svg,m.l-8,Y(v)+4,(100*v).toFixed(0)+"%",{"text-anchor":"end"}); }
+  s.forEach((r,i)=>text(svg,X(i),H-12,r.fy,{"text-anchor":"middle"}));
+  const series=[{k:"f",col:"#257de0",dx:-8,get:r=>[r.f.x,r.f.n]},{k:"o",col:"#f47230",dx:8,get:r=>[r.ox,r.on]}];
+  series.forEach(S=>{
+    const pts=s.map((r,i)=>{const [x,n]=S.get(r); return [X(i)+S.dx,Y(x/n)];});
+    el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:S.col,"stroke-width":2},svg);
+    s.forEach((r,i)=>{ const [x,n]=S.get(r); const [lo,hi]=wilson(x,n); const cx=X(i)+S.dx;
+      el("line",{x1:cx,x2:cx,y1:Y(lo),y2:Y(hi),stroke:S.col,"stroke-width":2,"stroke-linecap":"round"},svg);
+      el("circle",{cx,cy:Y(x/n),r:5,fill:S.col,stroke:"#fff","stroke-width":2},svg); });
+  });
+  s.forEach((r,i)=>{ const hit=el("rect",{x:X(i)-(W-m.l-m.r)/s.length/2,y:m.t,width:(W-m.l-m.r)/s.length,height:H-m.t-m.b,fill:"transparent"},svg);
+    const [d,lo,hi]=diffCI(r.f.x,r.f.n,r.ox,r.on);
+    hit.addEventListener("mousemove",e=>showTip(c,`<strong>${r.fy}</strong><br><span style="color:#257de0">●</span> ${prog}: ${pct(r.f.x/r.f.n)} (${r.f.x} of ${r.f.n})<br><span style="color:#f47230">●</span> All others: ${pct(r.ox/r.on)} (${fmt(r.ox)} of ${fmt(r.on)})<br>Difference ${(100*d>=0?"+":"")+(100*d).toFixed(1)} pts (${(100*lo).toFixed(1)} to ${(100*hi).toFixed(1)})<br>Rank ${r.rank} of ${r.count}`,e));
+    hit.addEventListener("mouseleave",()=>hideTip(c)); });
+  // narrative
+  const x1=s.reduce((a,r)=>a+r.f.x,0), n1=s.reduce((a,r)=>a+r.f.n,0), x2=s.reduce((a,r)=>a+r.ox,0), n2=s.reduce((a,r)=>a+r.on,0); const [d,lo,hi]=diffCI(x1,n1,x2,n2);
+  const verdict = lo>0 ? "higher than the other programs, and the margin of error says the gap is very unlikely to be luck" : hi<0 ? "lower than the other programs, and the margin of error says the gap is very unlikely to be luck" : "not clearly different from the other programs: the margin of error includes zero";
+  const unclear = s.filter(r=>{const [,l,h]=diffCI(r.f.x,r.f.n,r.ox,r.on); return l<=0 && h>=0;}).map(r=>r.fy);
+  document.getElementById("trendText").innerHTML = `<strong>Reading it:</strong> over the four years combined, ${prog} passed ${pct(x1/n1)} against ${pct(x2/n2)} elsewhere, a difference of ${(100*d>=0?"+":"")+(100*d).toFixed(1)} points. That is ${verdict}.` + (unclear.length? ` In ${unclear.join(", ")} the single-year gap is within the margin of error.`:"");
+  document.getElementById("trendTable").innerHTML = `<tr><th>Year</th><th class="n">${prog}</th><th class="n">Margin of error</th><th class="n">All others</th><th class="n">Difference (pts)</th><th class="n">Rank</th></tr>` +
+    s.map(r=>{const [lo,hi]=wilson(r.f.x,r.f.n); const [d,dl,dh]=diffCI(r.f.x,r.f.n,r.ox,r.on); return `<tr><td>${r.fy}</td><td class="n">${pct(r.f.x/r.f.n)} (${r.f.x}/${r.f.n})</td><td class="n">${pct(lo)}–${pct(hi)}</td><td class="n">${pct(r.ox/r.on)}</td><td class="n">${(100*d).toFixed(1)} (${(100*dl).toFixed(1)} to ${(100*dh).toFixed(1)})</td><td class="n">${r.rank} of ${r.count}</td></tr>`}).join("");
+}
+
+// ---- programs chart
+function renderProgs(){
+  const fy=document.getElementById("year").value, sort=document.getElementById("sort").value, prog=document.getElementById("focus").value;
+  let g=rows.filter(r=>r.fy===fy).map(r=>Object.assign({},r,{p:r.x/r.n,ci:wilson(r.x,r.n)}));
+  g.sort(sort==="name"?(a,b)=>a.program.localeCompare(b.program):sort==="n"?(a,b)=>b.n-a.n:(a,b)=>b.p-a.p);
+  const c=document.getElementById("progs"); const rowH=26, W=900, m={l:290,r:30,t:10,b:40}, H=m.t+m.b+rowH*g.length; const svg=svgBox(c,W,H);
+  const lo=Math.floor(Math.min(...g.map(r=>r.ci[0]))*10)/10; const X=v=>m.l+(v-lo)/(1-lo)*(W-m.l-m.r);
+  for(let v=lo; v<=1.0001; v+=0.05){ el("line",{x1:X(v),x2:X(v),y1:m.t,y2:H-m.b,stroke:"#eeeeee"},svg); text(svg,X(v),H-m.b+18,(100*v).toFixed(0)+"%",{"text-anchor":"middle"}); }
+  text(svg,(m.l+W-m.r)/2,H-6,"First-time pass rate, with margin of error",{"text-anchor":"middle"});
+  g.forEach((r,i)=>{ const y=m.t+rowH*(i+0.5); const sel=r.program===prog; const col=sel?"#257de0":"#b9b9b9";
+    text(svg,m.l-10,y+4,`${r.program} (${r.n})`,{"text-anchor":"end",fill:sel?"#191919":"#5f6368","font-weight":sel?"600":"400"});
+    el("line",{x1:X(r.ci[0]),x2:X(r.ci[1]),y1:y,y2:y,stroke:col,"stroke-width":sel?4:3,"stroke-linecap":"round"},svg);
+    el("circle",{cx:X(r.p),cy:y,r:6,fill:col,stroke:"#fff","stroke-width":2},svg);
+    const hit=el("rect",{x:0,y:y-rowH/2,width:W,height:rowH,fill:"transparent"},svg);
+    hit.addEventListener("mousemove",e=>showTip(c,`<strong>${r.program}</strong><br>${fy}: ${pct(r.p)} (${r.x} of ${r.n} passed)<br>Margin of error ${pct(r.ci[0])} to ${pct(r.ci[1])}`,e));
+    hit.addEventListener("mouseleave",()=>hideTip(c)); });
+  const f=g.find(r=>r.program===prog); const byRate=[...g].sort((a,b)=>b.p-a.p); const rank=byRate.findIndex(r=>r.program===prog)+1;
+  const overl=g.filter(r=>r.program!==prog && r.ci[0]<=f.ci[1] && r.ci[1]>=f.ci[0]).length;
+  document.getElementById("progText").innerHTML = `<strong>Reading it:</strong> in ${fy}, ${prog} ranked ${rank} of ${g.length} at ${pct(f.p)}. Its margin of error overlaps with ${overl} of the other ${g.length-1} programs, so most of those rank differences could be chance.`;
+  document.getElementById("progTable").innerHTML = `<tr><th>Program</th><th class="n">Tested</th><th class="n">Passed</th><th class="n">Pass rate</th><th class="n">Margin of error</th></tr>`+g.map(r=>`<tr><td>${r.program}</td><td class="n">${r.n}</td><td class="n">${r.x}</td><td class="n">${pct(r.p)}</td><td class="n">${pct(r.ci[0])}–${pct(r.ci[1])}</td></tr>`).join("");
+}
+
+// ---- synthetic
+const T=DATA.terms; const S=DATA.syn.map(a=>({entry:a[0],part:a[1],pell:a[2],fg:a[3],age:a[4],tested:a[5],pass:a[6],enr:a[7]}));
+const ELIG=["2023FA","2024SP","2024FA"];
+function enrolledAt(s,k){ const i=T.indexOf(s.entry)+k; if(i>=T.length) return null; const c=s.enr[i]; return c==="-"?null:+c; }
+function filt(v){ if(v==="all") return ()=>true; if(v.startsWith("pell")) return s=>s.pell===+v.slice(4); if(v.startsWith("fg")) return s=>s.fg===+v.slice(2); return s=>s.age===v.slice(3); }
+function curve(list){ return [0,1,2,3,4].map(k=>{ const vals=list.map(s=>enrolledAt(s,k)).filter(v=>v!==null); return vals.length>=10?{k,n:vals.length,p:vals.reduce((a,b)=>a+b,0)/vals.length}:{k,n:vals.length,p:null}; }); }
+function renderPers(){
+  const f=filt(document.getElementById("grp").value); const base=S.filter(s=>ELIG.includes(s.entry)&&f(s));
+  const grp=[{lab:"In the support program",col:"#257de0",list:base.filter(s=>s.part===1)},{lab:"Not in the program",col:"#f47230",list:base.filter(s=>s.part===0)}];
+  const c=document.getElementById("pers"); const W=900,H=300,m={l:56,r:20,t:14,b:36}; const svg=svgBox(c,W,H);
+  const X=k=>m.l+k*(W-m.l-m.r)/4, Y=v=>m.t+(1-v)/(1-0.3)*(H-m.t-m.b);
+  for(let v=0.3; v<=1.0001; v+=0.1){ el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:"#eeeeee"},svg); text(svg,m.l-8,Y(v)+4,(100*v).toFixed(0)+"%",{"text-anchor":"end"}); }
+  ["At entry","+1 term","+2 terms","+3 terms","+4 terms"].forEach((s,k)=>text(svg,X(k),H-12,s,{"text-anchor":"middle"}));
+  const curves=grp.map(g=>Object.assign(g,{c:curve(g.list)}));
+  curves.forEach(g=>{ const pts=g.c.filter(p=>p.p!==null).map(p=>[X(p.k),Y(p.p)]); if(pts.length>1) el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:g.col,"stroke-width":2},svg);
+    g.c.forEach(p=>{ if(p.p!==null) el("circle",{cx:X(p.k),cy:Y(p.p),r:5,fill:g.col,stroke:"#fff","stroke-width":2},svg); }); });
+  if(curves.some(g=>g.list.length<10)) text(svg,W/2,H/2,"Too few students in this group to show",{"text-anchor":"middle","font-size":15,fill:"#191919"});
+  [0,1,2,3,4].forEach(k=>{ const hit=el("rect",{x:X(k)-(W-m.l-m.r)/8,y:m.t,width:(W-m.l-m.r)/4,height:H-m.t-m.b,fill:"transparent"},svg);
+    hit.addEventListener("mousemove",e=>showTip(c,curves.map(g=>{const p=g.c[k]; return `<span style="color:${g.col}">●</span> ${g.lab}: ${p.p===null?"hidden (fewer than 10)":pct(p.p)+" of "+p.n}`;}).join("<br>"),e));
+    hit.addEventListener("mouseleave",()=>hideTip(c)); });
+  // tiles
+  const t=curves.map(g=>{ const tested=g.list.filter(s=>s.tested===1); const passed=tested.filter(s=>s.pass===1).length; const oneY=g.c[2]; return {g,tested:tested.length,passed,oneY}; });
+  const show=(n,v)=>n<10?"hidden":v;
+  document.getElementById("synTiles").innerHTML = t.map(o=>`<div class="tile"><div class="v" style="color:${o.g.col}">${show(o.oneY.n,o.oneY.p===null?"hidden":pct(o.oneY.p))}</div><div class="l">${o.g.lab}: still enrolled one year after entry (n=${o.oneY.n})</div></div>`).join("") +
+    t.map(o=>`<div class="tile"><div class="v" style="color:${o.g.col}">${show(o.tested,pct(o.passed/Math.max(o.tested,1)))}</div><div class="l">${o.g.lab}: passed licensing exam on first try (n=${o.tested})</div></div>`).join("");
+  document.getElementById("persTable").innerHTML = `<tr><th>Since entry</th>${curves.map(g=>`<th class="n">${g.lab}</th>`).join("")}</tr>`+[0,1,2,3,4].map(k=>`<tr><td>${k===0?"At entry":"+"+k+" term"+(k>1?"s":"")}</td>${curves.map(g=>{const p=g.c[k]; return `<td class="n">${p.p===null?"hidden":pct(p.p)+" (n="+p.n+")"}</td>`}).join("")}</tr>`).join("");
+}
+function renderBrief(){
+  const list=S.filter(s=>s.entry==="2024SP"); const P1=list.filter(s=>s.part===1), P0=list.filter(s=>s.part===0);
+  const r=(l,k)=>{const v=l.map(s=>enrolledAt(s,k)).filter(v=>v!==null); return v.reduce((a,b)=>a+b,0)/v.length;};
+  const nt=r(P1,1), oy=r(P1,2), gap=oy-r(P0,2);
+  const st=(v,t)=>v>=t?`<span class="status ok">✔ On track</span>`:v>=t-0.03?`<span class="status watch">▲ Watch</span>`:`<span class="status below">✖ Below target</span>`;
+  document.getElementById("brief").innerHTML = `<p><strong>Quarter 2 · Pathways program · prepared for program leadership</strong> <em>(made-up data)</em></p>
+  <table><tr><th>Indicator</th><th class="n">Target</th><th class="n">Result</th><th>Status</th></tr>
+  <tr><td>Still enrolled next term (spring entrants in the program)</td><td class="n">90%</td><td class="n">${pct(nt)}</td><td>${st(nt,0.90)}</td></tr>
+  <tr><td>Still enrolled one year later (same students)</td><td class="n">80%</td><td class="n">${pct(oy)}</td><td>${st(oy,0.80)}</td></tr>
+  <tr><td>Gap vs. eligible students not in the program</td><td class="n">Report</td><td class="n">${(100*gap>=0?"+":"")+(100*gap).toFixed(0)} pts</td><td><span class="status watch">▲ Monitor</span></td></tr></table>
+  <h3>Last quarter's actions</h3>
+  <table><tr><th>Action agreed</th><th>Owner</th><th>Due</th><th>Status</th></tr>
+  <tr><td>Move Bootcamp registration before the add/drop deadline</td><td>Program coordinator</td><td>Week 1</td><td><span class="status ok">Done</span></td></tr>
+  <tr><td>Add a week-6 Retention Specialist check-in for Pell-eligible participants</td><td>Retention Specialist lead</td><td>Week 6</td><td><span class="status watch">In progress</span></td></tr></table>
+  <h3>Suggested changes for leadership to decide</h3>
+  <ol><li>Early-alert outreach in week 3 for any student who misses a clinical or gateway-course assessment.</li><li>A Retention Specialist check-in before registration opens for every participant not yet registered.</li></ol>
+  <p class="lede" style="margin:0">Leadership decides; the next brief opens with what happened to each action.</p>`;
+}
+
+// ---- wire up
+const fsel=document.getElementById("focus"); PROGRAMS.forEach(p=>fsel.add(new Option(p,p,p===FOCUS_DEFAULT,p===FOCUS_DEFAULT)));
+const ysel=document.getElementById("year"); YEARS.forEach(y=>ysel.add(new Option(y,y))); ysel.value=YEARS[YEARS.length-1];
+fsel.addEventListener("change",()=>{renderTrend();renderProgs();}); ysel.addEventListener("change",renderProgs); document.getElementById("sort").addEventListener("change",renderProgs);
+document.getElementById("grp").addEventListener("change",renderPers);
+document.querySelectorAll("button[data-table]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.table); t.classList.toggle("hidden"); b.textContent=t.classList.contains("hidden")?"Show as table":"Hide table";}));
+renderTiles(); renderTrend(); renderProgs(); renderPers(); renderBrief();
+</script>
+</body>
+</html>

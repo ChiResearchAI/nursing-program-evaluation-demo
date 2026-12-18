@@ -6,7 +6,12 @@
 | One-year retention, participants (2024SP entrants) | 80% | 80% | On track |
 | Gap in one-year retention, participants vs. non-participants | Report | +8 points | Monitor |
 
-**What changed since last quarter:** (in a live engagement: status of each prior action, owner, date).
+**Last quarter's actions (sample):**
+
+| Action agreed | Owner | Due | Status |
+|---|---|---|---|
+| Move Bootcamp registration before the add/drop deadline | Program coordinator | Week 1 | Done |
+| Add a week-6 Retention Specialist check-in for Pell-eligible participants | Retention Specialist lead | Week 6 | In progress |
 
 **Recommended corrective strategies (for leadership to decide):**
 1. Early-alert outreach in week 3 for students with a missed clinical or gateway-course assessment.
