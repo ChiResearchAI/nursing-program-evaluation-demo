@@ -1,0 +1,14 @@
+measure,variable,group,n,pass_rate
+NCLEX first-attempt pass,race_ethnicity,Group A,155,89.0%
+NCLEX first-attempt pass,race_ethnicity,Group B,134,88.8%
+NCLEX first-attempt pass,race_ethnicity,Group C,47,85.1%
+NCLEX first-attempt pass,race_ethnicity,Group D,43,86.0%
+NCLEX first-attempt pass,race_ethnicity,Not reported,24,83.3%
+NCLEX first-attempt pass,pell_eligible,0,253,89.7%
+NCLEX first-attempt pass,pell_eligible,1,150,84.7%
+NCLEX first-attempt pass,age_band,25-34,145,92.4%
+NCLEX first-attempt pass,age_band,35+,64,82.8%
+NCLEX first-attempt pass,age_band,Under 25,194,86.1%
+NCLEX first-attempt pass,gender,Another gender / not reported,suppressed,suppressed
+NCLEX first-attempt pass,gender,Female,336,87.8%
+NCLEX first-attempt pass,gender,Male,suppressed,suppressed

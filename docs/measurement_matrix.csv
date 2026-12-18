@@ -1,0 +1,8 @@
+objective,indicator,definition,data_source,frequency,owner,target
+Retention,Next-term retention,Share of an entry cohort enrolled in the following fall or spring term,Institutional research extract,Each term,Quantitative lead,90%
+Retention,One-year retention,Share of an entry cohort enrolled two terms after entry,Institutional research extract,Annual,Quantitative lead,80%
+Academic success,Gateway nursing course completion,Share completing the first clinical nursing course with C or better on first attempt,Registrar course records,Each term,Quantitative lead,Set from baseline
+Licensure,First-attempt NCLEX-RN pass,Share of graduates passing on first attempt among those testing,Board of Nursing results matched by institution,Annual,Evaluation lead,At or above state ADN rate
+Workforce,RN employment within 12 months,Share of graduates employed as RN within 12 months of graduation,Graduate follow-up survey; state data where available,Annual,Senior evaluator,Set from baseline
+Equity,Gap in each indicator by subgroup,Difference between each subgroup and all others; cells <10 suppressed,All of the above,Each report,Evaluation lead,Gap narrowing year over year
+Implementation,Service reach,Share of participants with at least one Retention Specialist contact per term,Program service logs,Quarterly,Senior evaluator,95%
