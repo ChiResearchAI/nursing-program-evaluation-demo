@@ -4,7 +4,7 @@
 
 **In one sentence:** instead of describing our evaluation work, we did a small piece of it in the open, so you can read the results and, if you like, rerun every number yourself.
 
-## ▶ [Open the interactive report](https://wilfred-stack.github.io/nursing-program-evaluation-demo/)
+## ▶ [Open the interactive report](https://chiresearchai.github.io/nursing-program-evaluation-demo/)
 
 It opens in any web browser, with nothing to install. You can pick a program, change the year, filter student groups and hover over any chart for exact figures. The rest of this page summarizes the same findings.
 
